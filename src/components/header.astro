@@ -1,0 +1,32 @@
+<div class="top glass">
+  <div class="buttons">
+    <button class="btn" id="theme" type="button">Toggle Dark Mode</button>
+  </div>
+</div>
+
+<nav class="nav glass" id="top">
+  <a href="#top">@charls-duno</a>
+  <div class="links">
+    <a href="#services">Services</a>
+    <a href="#contact">Contact Me</a>
+  </div>
+</nav>
+
+<!-- Dark mode toggle: plain JS, no GSAP needed -->
+<script is:inline>
+  (function () {
+    var btn = document.getElementById('theme');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var root = document.documentElement;
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  })();
+</script>
+
+<!-- Animations -->
+<script>
+  import '../scripts/animations.js';
+</script>

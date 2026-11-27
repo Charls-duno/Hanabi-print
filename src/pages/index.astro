@@ -1,11 +1,14 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import "../styles/site.css";
+import BaseLayout from '../layout/BaseLayout.astro';
+import Hero from './index/sections/_hero.astro';
+import About from './index/sections/_about.astro';
+import Services from './index/sections/_services.astro';
+import Contact from './index/sections/_contact.astro';
 ---
-
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout title="Jose Charls Busico | Portfolio">
+  <Hero />
+  <About />
+  <Services />
+  <Contact />
+</BaseLayout>

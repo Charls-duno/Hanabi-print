@@ -1,0 +1,51 @@
+---
+import Logo from '../../../components/Logo.astro';
+import { brand, services } from '../../../data/brand';
+const links = [
+  { href: '#about', label: 'About' },
+  { href: '#services', label: 'Services' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+<section id="home" class="x-sec x-hero">
+  <header class="x-top">
+    <a href="#home"><Logo size={34} /></a>
+    <nav class="x-nav" aria-label="Main">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <button class="x-toggle" id="theme-toggle" type="button" aria-label="Switch light/dark theme" title="Switch theme"><span class="x-sun">☀</span><span class="x-moon">☾</span></button>
+    <a class="x-pill" href="#contact">Let's talk</a>
+  </header>
+
+  <div class="x-hero-grid">
+    <div>
+      <p class="x-status"><span class="x-dot"></span>{brand.availability}</p>
+      <h1 class="x-h1">{brand.name}</h1>
+      <p class="x-tag">{brand.tagline}</p>
+      <p class="x-blurb">{brand.blurb}</p>
+      <div class="x-actions">
+        <a class="x-btn x-primary" href="#services">See what we print</a>
+        <a class="x-btn" href="#contact">Request a quote</a>
+      </div>
+    </div>
+
+    <aside class="x-panel">
+      <Logo size={64} text={false} />
+      <dl class="x-facts">
+        <div><dt>Print services</dt><dd>{services.length}</dd></div>
+        <div><dt>Turnaround</dt><dd>2–5 days</dd></div>
+        <div><dt>Quote reply</dt><dd>Same day</dd></div>
+        <div><dt>Based in</dt><dd>{brand.location}</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<script>
+  const btn = document.getElementById('theme-toggle');
+  btn?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+</script>

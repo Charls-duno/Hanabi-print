@@ -1,0 +1,26 @@
+---
+import { brand, specializations, sideHustle } from '../../../data/brand';
+---
+<section id="about" class="x-sec">
+  <div class="x-head"><span class="x-num">01</span><h2 class="x-title">About the studio</h2></div>
+  <p class="x-lead">
+    I'm {brand.owner}, based in {brand.location}. {brand.name} prints custom tarpaulins, shirts, IDs, stickers and more for schools, businesses and events.
+  </p>
+
+  <div class="x-about">
+    <div>
+      <p class="x-label">What you get</p>
+      <ul class="x-rows">
+        {specializations.map((s) => (
+          <li><span class="x-ico">{s.icon}</span><div><h4>{s.title}</h4><p>{s.text}</p></div></li>
+        ))}
+      </ul>
+    </div>
+    <aside class="x-box">
+      <p class="x-label">{sideHustle.tag}</p>
+      <h3>{sideHustle.name}</h3>
+      <p>{sideHustle.text}</p>
+      <ul class="x-check">{sideHustle.points.map((p) => <li>{p}</li>)}</ul>
+    </aside>
+  </div>
+</section>

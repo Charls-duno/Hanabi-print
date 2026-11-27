@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+
+const { title = 'My Portfolio' } = Astro.props;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>Hinabi Studio · Custom printing</title>
+    <script is:inline>
+      try {
+        var t = localStorage.getItem('theme');
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="progress"></div>
+    <main><slot /></main>
+    <footer class="footer glass">
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
+
+<script>
+  const bar = document.getElementById('progress');
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+</script>
